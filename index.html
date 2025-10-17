@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ground Station - AWIPS Weather Data</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Ground Station Control Center</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <span class="status-label">Connection:</span>
+                    <span id="connection-status" class="status-value disconnected">Disconnected</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Last Update:</span>
+                    <span id="last-update" class="status-value">N/A</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="grid-container">
+                <!-- Satellite Image Display -->
+                <section class="card satellite-view">
+                    <h2>Satellite Imagery</h2>
+                    <div class="image-container">
+                        <canvas id="satellite-canvas"></canvas>
+                        <div class="image-overlay">
+                            <div class="coordinates">
+                                <span id="lat-display">Lat: --</span>
+                                <span id="lon-display">Lon: --</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-controls">
+                        <button id="zoom-in">+</button>
+                        <button id="zoom-out">-</button>
+                        <button id="reset-view">Reset</button>
+                    </div>
+                </section>
+
+                <!-- AWIPS Data Panel -->
+                <section class="card data-panel">
+                    <h2>AWIPS Data Stream</h2>
+                    <div class="data-grid">
+                        <div class="data-item">
+                            <label>Product Type:</label>
+                            <span id="product-type">--</span>
+                        </div>
+                        <div class="data-item">
+                            <label>Channel:</label>
+                            <span id="channel">--</span>
+                        </div>
+                        <div class="data-item">
+                            <label>Resolution:</label>
+                            <span id="resolution">--</span>
+                        </div>
+                        <div class="data-item">
+                            <label>Timestamp:</label>
+                            <span id="timestamp">--</span>
+                        </div>
+                        <div class="data-item">
+                            <label>Satellite:</label>
+                            <span id="satellite-name">--</span>
+                        </div>
+                        <div class="data-item">
+                            <label>Coverage:</label>
+                            <span id="coverage">--</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Telemetry Panel -->
+                <section class="card telemetry-panel">
+                    <h2>Telemetry</h2>
+                    <div class="telemetry-grid">
+                        <div class="telemetry-item">
+                            <label>Signal Strength:</label>
+                            <div class="progress-bar">
+                                <div id="signal-strength" class="progress-fill"></div>
+                            </div>
+                            <span id="signal-value">0 dBm</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <label>Data Rate:</label>
+                            <span id="data-rate">0 Mbps</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <label>Packet Loss:</label>
+                            <span id="packet-loss">0%</span>
+                        </div>
+                        <div class="telemetry-item">
+                            <label>Buffer Status:</label>
+                            <div class="progress-bar">
+                                <div id="buffer-status" class="progress-fill"></div>
+                            </div>
+                            <span id="buffer-value">0%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Activity Log -->
+                <section class="card log-panel">
+                    <h2>Activity Log</h2>
+                    <div id="activity-log" class="log-container">
+                        <div class="log-entry">
+                            <span class="log-time">--:--:--</span>
+                            <span class="log-message">Waiting for connection...</span>
+                        </div>
+                    </div>
+                    <button id="clear-log">Clear Log</button>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <div class="controls">
+                <button id="connect-btn" class="primary-btn">Connect to AWIPS</button>
+                <button id="disconnect-btn" class="secondary-btn" disabled>Disconnect</button>
+                <select id="channel-select">
+                    <option value="">Select Channel...</option>
+                    <option value="vis">Visible</option>
+                    <option value="ir">Infrared</option>
+                    <option value="wv">Water Vapor</option>
+                    <option value="rgb">RGB Composite</option>
+                </select>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
